@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #eef2f3; }
+        .login-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 320px; text-align: center; }
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #2c3e50; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #1a252f; }
+        #msg { color: #e74c3c; font-size: 13px; margin-top: 10px; min-height: 18px; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>RHS School Login</h2>
+        <input type="text" id="user" placeholder="User ID">
+        <input type="password" id="pass" placeholder="Password">
+        <button id="loginBtn" onclick="login()">Login</button>
+        <div id="msg"></div>
+    </div>
+
+    <script>
+        function login() {
+            var u = document.getElementById("user").value;
+            var p = document.getElementById("pass").value;
+            var btn = document.getElementById("loginBtn");
+            var msg = document.getElementById("msg");
+
+            if(!u || !p) {
+                msg.innerHTML = "Kripya ID aur Password bharein!";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = "Checking...";
+            msg.innerHTML = "";
+
+            google.script.run.withSuccessHandler(function(res) {
+                if(res === true) {
+                    // Yahan Index.html ka pura link daalna sabse sahi rahega
+                    window.location.replace("Index.html");
+                } else {
+                    msg.innerHTML = (typeof res === "string" && res.startsWith("Error")) ? res : "Galat ID ya Password!";
+                    btn.disabled = false;
+                    btn.innerHTML = "Login";
+                }
+            }).checkLogin(u, p);
+        }
+
+        if(res === true) {
+    // अगर फाइल आपके कंप्यूटर के 'Downloads' या किसी फोल्डर में है
+    // तो उसका पूरा रास्ता (Path) देना होगा, लेकिन यह तरीका अक्सर ब्राउज़र ब्लॉक कर देते हैं।
+    window.top.location.href = "file:///D:\Project\Web_Project/index.html";
+}
+    </script>
+</body>
+</html>

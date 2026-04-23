@@ -1,0 +1,104 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    /* Popup Background */
+    .modal-overlay { 
+        display: none; position: fixed; z-index: 1000; left: 0; top: 0; 
+        width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); 
+    }
+    
+    /* Popup Box */
+    .modal-box { 
+        background: white; margin: 15% auto; padding: 30px; border-radius: 15px; 
+        width: 320px; text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+    }
+
+    /* Search Input aur Button */
+    .search-wrapper { display: flex; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; margin-top: 20px; }
+    #searchBox { flex: 1; padding: 12px; border: none; outline: none; font-size: 16px; }
+    .search-btn { background: #1a73e8; color: white; border: none; padding: 0 15px; cursor: pointer; }
+
+    /* Result Link Button */
+    #foundLinkBtn { 
+        display: none; margin-top: 20px; padding: 12px; background: #28a745; 
+        color: white; text-decoration: none; border-radius: 8px; font-weight: bold; 
+    }
+    .sheet-btn1 { 
+            display: block; 
+            margin-top: 20px; 
+            padding: 12px; 
+            background: #280dd9; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+</style>
+
+<div id="searchModal" class="modal-overlay">
+    <div class="modal-box">
+        <span onclick="closePopup()" style="position:absolute; right:15px; top:10px; cursor:pointer; font-size:24px; color:#aaa;">&times;</span>
+        <h3 style="margin:0;">Search Record</h3>
+        
+        <div class="search-wrapper">
+            <input type="number" id="searchBox" placeholder="Enter Registration No">
+            <button class="search-btn" onclick="executeSearch()">
+                <i class="fas fa-search"></i> </button>
+        </div>
+
+        <p id="statusMsg" style="margin-top:15px; font-size:14px;"></p>
+        
+        <a id="foundLinkBtn" href="#" target="_blank">"Admission Now"</a>
+
+            <a href="index.html"  class="sheet-btn1">
+                Back Dashboard
+            </a>
+    </div>
+</div>
+
+<script>
+    // 1. Apna Naya Web App URL yahan dalein
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbxUN38IUqQD8z7gV0vNXGHpiNVDxE1zBcP2OeO6yyqopq8k0h6ns-6XZJJrWskVlONj/exec";
+
+    // Page khulte hi popup kholna
+    window.onload = function() {
+        document.getElementById("searchModal").style.display = "block";
+    };
+
+    function closePopup() {
+        document.getElementById("searchModal").style.display = "none";
+    }
+
+    function executeSearch() {
+        const num = document.getElementById("searchBox").value;
+        const msg = document.getElementById("statusMsg");
+        const linkBtn = document.getElementById("foundLinkBtn");
+
+        if(!num) { alert("Enter Registration No"); return; }
+
+        msg.innerText = "Searching...";
+        msg.style.color = "blue";
+        linkBtn.style.display = "none";
+
+        // JSONP call
+        const script = document.createElement('script');
+        script.src = `${scriptUrl}?number=${num}&callback=processResponse`;
+        document.body.appendChild(script);
+        document.body.removeChild(script);
+    }
+
+    function processResponse(data) {
+        const msg = document.getElementById("statusMsg");
+        const linkBtn = document.getElementById("foundLinkBtn");
+
+        if(data.status === "found") {
+            msg.innerText = "Match Found!";
+            msg.style.color = "green";
+            linkBtn.href = data.link; // BB Column ka link
+            linkBtn.style.display = "block";
+        } else {
+            msg.innerText = "Record Not Found!";
+            msg.style.color = "red";
+        }
+    }
+</script>

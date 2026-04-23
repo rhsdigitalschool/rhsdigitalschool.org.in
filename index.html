@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHS Digital School </title>
+    
+    <style>
+        :root {
+            --primary-bg: #f4f7fe;
+            --sidebar-bg: #ffffff;
+            --accent-color: #4318ff;
+            --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--primary-bg); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar Layout (Screenshot 2 Style) */
+        .sidebar { width: 260px; background: var(--sidebar-bg); border-right: 1px solid #e2e8f0; padding: 20px; overflow-y: auto; }
+        .logo-section { text-align: center; padding-bottom: 30px; border-bottom: 1px solid #f1f1f1; margin-bottom: 20px; }
+        .logo-section img { width: 80px; }
+        .nav-item { display: flex; align-items: center; padding: 12px 15px; color: #718096; text-decoration: none; border-radius: 10px; margin-bottom: 5px; transition: 0.3s; }
+        .nav-item i { margin-right: 15px; width: 20px; }
+        .nav-item:hover, .nav-item.active { background: #f7fafc; color: var(--accent-color); font-weight: bold; }
+
+        /* Main Content Area */
+        .main-container { flex: 1; overflow-y: auto; padding: 30px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-top h2 { color: #2d3748; }
+
+        /* Stats Cards (Screenshot 2 Top Row) */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 20px; box-shadow: var(--card-shadow); display: flex; align-items: center; }
+        .stat-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px; }
+        .val { font-size: 24px; font-weight: bold; color: #1b2559; }
+        .label { color: #05070c; font-weight: bold; font-size: 18px; }
+
+        /* Master Sheet Section (Screenshot 1 Data) */
+        .content-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 25px; }
+        .card { background: white; border-radius: 20px; padding: 25px; box-shadow: var(--card-shadow); }
+        .card-title { font-size: 18px; font-weight: bold; color: #1b2559; margin-bottom: 20px; display: flex; justify-content: space-between; }
+
+        /* Input & Search Style */
+        .search-box { position: relative; margin-bottom: 20px; }
+        .search-box input { width: 100%; padding: 12px 40px 12px 15px; border: 1px solid #e2e8f0; border-radius: 12px; outline: none; }
+        .search-box i { position: absolute; right: 15px; top: 15px; color: #a3aed0; cursor: pointer; }
+
+        /* Fee Table (Screenshot 1 Layout) */
+        .fee-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .fee-sub-card { padding: 15px; border-radius: 15px; color: white; }
+        .fee-sub-card h4 { margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+        .fee-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+        
+        /* Colors */
+        .bg-blue { background: linear-gradient(135deg, #4318ff, #707eff); }
+        .bg-green { background: linear-gradient(135deg, #01b574, #43d39e); }
+        .bg-orange { background: linear-gradient(135deg, #ffb547, #ffcf59); }
+
+        .btn-link { display: block; padding: 10px; color: var(--accent-color); text-decoration: none; font-weight: 500; border-bottom: 1px solid #f1f1f1; }
+        .btn-link:hover { background: #f8f9ff; }
+
+        
+            /* Navbar Styling */
+.navbar {
+    background-color: #f4f7fe;
+    padding: 0 20px;
+}
+
+.main-menu {
+    list-style: none;
+    display: flex; /* Horizontal Menu */
+}
+
+.main-menu > li {
+    position: relative; /* Submenu ko sahi jagah rakhne ke liye */
+}
+
+.main-menu > li > a {
+    display: block;
+    padding: 15px 20px;
+    color: rgb(155, 146, 146);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-menu > li > a:hover {
+    background-color: #f7f6fa;
+}
+
+/* --- Submenu (Dropdown) Styling --- */
+.submenu {
+    display: none; /* Pehle chhupa kar rakhein */
+    position: absolute;
+    top: 100%; /* Parent ke theek niche */
+    left: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    list-style: none;
+    z-index: 100;
+}
+
+.submenu li a {
+    color: #333;
+    padding: 12px 15px;
+    text-decoration: none;
+    display: block;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.submenu li a:hover {
+    background-color: #f4f7fe;
+    color: #4318ff;
+}
+
+/* --- Hover logic: Jab mouse Parent par jaye tab Submenu dikhe --- */
+.dropdown:hover .submenu {
+    display: block;
+}
+
+.chart-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+    </style>
+
+<script>// 1. अपना नया Web App URL यहाँ डालें
+   // 1. दोनों URL यहाँ डिफाइन करें
+const studentUrl = "https://script.google.com/macros/s/AKfycbwBmmrtp_Ei-Qih-H3I4Lv9lSLtriHNwygJHs9MpdEj4nfcF5aLs0kM5WhpI5Ppbf3K/exec";
+const empScriptUrl = "https://script.google.com/macros/s/AKfycbxL3mv6ne1oj5puC3OswNjXrz-onnQmZU6N_5GhDLn5SxAnW8ob-oAl9Z2Iu_eCt_3a/exec";
+const bankbalUrl = "https://script.google.com/macros/s/AKfycbxOjY-TAwu6Q7nPeS71EArcbgRWNIX34mcfBFgIAGIL6QCa78TKMgo6GqzJmFufEqN7/exec";
+const torecUrl = "https://script.google.com/macros/s/AKfycbwr9UfVpFoYHc78QgPI8xFsamwkFpSLWqjUiKVPv7RN1Zog_08VLFvlWdZtZDK6-1rS/exec";
+const toexpUrl = "https://script.google.com/macros/s/AKfycbyTuA5JDUZb0i3rLMhhkqvbuEd0wjLjGbT9zrCXOdGjHaI3w1VR-O1fphTV9sDfPyw/exec";
+const cocUrl = "https://script.google.com/macros/s/AKfycbyAVrqheG4my2lE8yHO3w223zx34mqcCGoKqBeOgJ8iMsVXONEzcPrctMOTlo7RavBi/exec";
+const newadvUrl = "https://script.google.com/macros/s/AKfycbxq00i2nTfDZjPoKiWDPachEqLs3R2xH37zbuPe7p8a5pSyDd2bQVER2zbY3Sa4fJje/exec";
+const tcUrl = "https://script.google.com/macros/s/AKfycby5nGuCdg82MPMIRDmkaezdJZ-3AfyDVnsQNMZvmiDjYSNv_CfLAvIAI36hIIExbEnG/exec";
+
+window.onload = function() {
+    // --- स्टूडेंट डेटा के लिए ---
+    const script1 = document.createElement('script');
+    script1.src = studentUrl + "?callback=showStudentData"; // अलग कॉलबैक नाम
+    document.body.appendChild(script1);
+
+    // --- एम्प्लॉई डेटा के लिए ---
+    const script2 = document.createElement('script');
+    script2.src = empScriptUrl + "?callback=showEmpData"; // अलग कॉलबैक नाम
+    document.body.appendChild(script2);
+
+    const script3 = document.createElement('script');
+    script3.src = bankbalUrl + "?callback=showbankbal"; // अलग कॉलबैक नाम
+    document.body.appendChild(script3);
+
+    const script4 = document.createElement('script');
+    script4.src = torecUrl + "?callback=showtorec"; // अलग कॉलबैक नाम
+    document.body.appendChild(script4);
+
+    const script5 = document.createElement('script');
+    script5.src = toexpUrl + "?callback=showtoexp"; // अलग कॉलबैक नाम
+    document.body.appendChild(script5);
+
+    const script6 = document.createElement('script');
+    script6.src = cocUrl + "?callback=showcoc"; // अलग कॉलबैक नाम
+    document.body.appendChild(script6);
+
+    const script7 = document.createElement('script');
+    script7.src = newadvUrl + "?callback=shownewadv"; // अलग कॉलबैक नाम
+    document.body.appendChild(script7);
+
+    const script8 = document.createElement('script');
+    script8.src = tcUrl + "?callback=showtc"; // अलग कॉलबैक नाम
+    document.body.appendChild(script8);
+};
+
+// 2. स्टूडेंट डेटा दिखाने वाला फंक्शन
+function showStudentData(response) {
+    console.log("Student Data received:", response);
+    if(response.total !== undefined) {
+        document.getElementById("totalCount").innerText = response.total;
+    } else {
+        document.getElementById("totalCount").innerText = "Error";
+    }
+}
+
+// 3. एम्प्लॉई डेटा दिखाने वाला फंक्शन
+function showEmpData(response) {
+    console.log("Employee Data received:", response);
+        if(response.total !== undefined) {
+        document.getElementById("empDisplay").innerText = response.total;
+    } else {
+        document.getElementById("empDisplay").innerText = "Error";
+    }
+}
+
+function showbankbal(response) {
+    console.log("Bank Balance received:", response);
+        if(response.total !== undefined) {
+            let formattedAmount = parseFloat(response.total).toFixed(2);
+        document.getElementById("bankbalDisplay").innerText = formattedAmount;
+    } else {
+        document.getElementById("bankbalDisplay").innerText = "0.00";
+    }
+}
+
+   
+function showtorec(response) {
+    console.log("Total received:", response);
+        if(response.total !== undefined) {
+            let formattedAmount = parseFloat(response.total).toFixed(2);
+        document.getElementById("torecDisplay").innerText = formattedAmount;
+    } else {
+        document.getElementById("torecDisplay").innerText = "0.00";
+    }
+}
+
+ 
+function showtoexp(response) {
+    console.log("Total Expense:", response);
+        if(response.total !== undefined) {
+            let formattedAmount = parseFloat(response.total).toFixed(2);
+        document.getElementById("toexpDisplay").innerText = formattedAmount;
+    } else {
+        document.getElementById("toexpDisplay").innerText = "0.00";
+    }
+}
+
+function showcoc(response) {
+    console.log("Cash in Hand:", response);
+        if(response.total !== undefined) {
+            let formattedAmount = parseFloat(response.total).toFixed(2);
+        document.getElementById("cocDisplay").innerText = formattedAmount;
+    } else {
+        document.getElementById("cocDisplay").innerText = "0.00";
+    }
+}
+
+function shownewadv(response) {
+    console.log("New Admission:", response);
+        if(response.total !== undefined) {
+        document.getElementById("newadvDisplay").innerText = response.total;
+    } else {
+        document.getElementById("newadvDisplay").innerText = "Error";
+    }
+}
+
+function showtc(response) {
+    console.log("Transfer Certificate:", response);
+        if(response.total !== undefined) {
+        document.getElementById("tcDisplay").innerText = response.total;
+    } else {
+        document.getElementById("tcDisplay").innerText = "Error";
+    }
+}
+</script>
+
+
+
+
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="Logo.jpg" alt="School Logo" style="width: 80px; height: auto;">
+            
+        </div>
+        <nav>
+            <a href="index.html" class="nav-item active"><i class="fa fa-home"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="fa fa-user-graduate"></i> Students</a>                
+            <a href="#" class="nav-item"><i class="fa fa-users"></i> Employees</a>
+            <a href="#" class="nav-item"><i class="fa fa-file-invoice-dollar"></i> Fees</a>
+            <a href="#" class="nav-item"><i class="fa fa-calendar-check"></i> Attendance</a>
+            <a href="#" class="nav-item"><i class="fa fa-whatsapp"></i> WhatsApp</a>
+            
+        </nav>
+
+        
+
+
+    </div>
+
+    <div class="main-container">
+        
+        <div class="header-top">
+            <h2>RHS Digital School</h2>
+            
+    <nav class="navbar">
+    <ul class="main-menu">
+        <li class="dropdown">
+            <a href="#">Students <i class="fa fa-caret-down"></i></a>
+            <ul class="submenu">                
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdJe-L6MnX2FiKeTqAczRqSXRstLHuZe13IWPBtmMRPtbHi-A/viewform?usp=pp_url&entry.1867408410=01&entry.120629172=260059&entry.31216760=2026-27" target="_blank">Registration</a></li>
+                <li><a href="Admission_From.html">Admission</a></li> 
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScFBPlOfA_dOHP34T2yEuSd-PEVyDyBg5I5tg3nnPWTBrNDCQ/viewform?usp=header" 
+                    target="_blank">Re-Admission</a></li>                
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScpSQhfWNhWgY6XNIjDDxqPPaU_GJTh6HgoAgNFTJvzrrSsqA/viewform?usp=header" target="_blank">Transfer Certificate</a></li>
+                <li><a href="Print_Registration_Latter.html">Print Registration Latter</a></li>
+                 <li><a href="Print_Admission_Latter.html">Print Admission Latter</a></li>
+            </ul>
+        </li>
+
+        
+        <li class="dropdown">
+            <a href="#">Employees <i class="fa fa-caret-down"></i></a>
+            <ul class="submenu">
+                <li><a href="https://forms.gle/5vFkSz7bNJ6ccYV4A" target="_blank">Add Employees</a></li>
+                <li><a href="Print_Employees_Latter.html">Employees Latter</a></li>
+                <li><a href="#" target="_blank">Employees I-Card</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+
+
+
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #35e73b; color: #4318ff;"><i class="fa fa-user" ></i></div>
+                <div><div class="label">Total Students</div><div class="val"><p id="totalCount">0</p></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ceed3f; color: #4318ff;"><i class="fa fa-briefcase"></i></div>
+                <div><div class="label">Total Employees</div><div class="val"><p id="empDisplay">0</p></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #5176e8; color: #4318ff;"><i class="fa fa-briefcase"></i></div>
+                <div><div class="label">New Admission</div><div class="val"><p id="newadvDisplay">0</p></div></div>
+            </div>  
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e95365; color: #4318ff;"><i class="fa fa-briefcase"></i></div>
+                <div><div class="label">Transfer Certificate</div><div class="val"><p id="tcDisplay">0</p></div></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #15cb6a; color: #01b574;"><i class="fa fa-indian-rupee-sign"></i></div>
+                <div><div class="label">Total Receipt</div><div class="val"><p>₹<p₹ id="torecDisplay">0 </div></div>
+            </div> 
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e62407; color: #01b574;"><i class="fa fa-indian-rupee-sign"></i></div>
+                <div><div class="label">Total Expense</div><div class="val"><p>₹<p₹ id="toexpDisplay">0 </div></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #050df6; color: #01b574;"><i class="fa fa-indian-rupee-sign"></i></div>
+                <div><div class="label">Bank Balance</div><div class="val"><p>₹<p₹ id="bankbalDisplay">0 </div></div>
+            </div>
+           <div class="stat-card">
+                <div class="stat-icon" style="background: #bef605; color: #01b574;"><i class="fa fa-indian-rupee-sign"></i></div>
+                <div><div class="label">Cash In Hand</div><div class="val"><p>₹<p₹ id="cocDisplay">0 </div></div>
+            </div>
+        </div>
+
+        
+
+        <div class="content-layout">
+            <div class="card">
+                <div class="card-title">Student Search</div>
+                <div class="search-box">
+                    <input type="text" id="regNoInput" placeholder="Enter Registration No...">
+                    <i class="fa fa-search" onclick="openRegPopup()"></i>
+                </div>
+                <div style="background: #f8f9ff; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <p style="font-size: 14px; color: #718096;">Name: <span style="color: red; float: right;">Data Not Found</span></p>
+                    <hr style="margin: 10px 0; opacity: 0.1;">
+                    <p style="font-size: 14px; color: #718096;">Father: <span style="color: red; float: right;">Data Not Found</span></p>
+                </div>
+                <div class="card-title">Quick Print</div>
+                <a href="#" class="btn-link">Admission Letter</a>
+                <a href="#" class="btn-link">Registration Letter</a>
+                <a href="#" class="btn-link">Student ID Card</a>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Fee Master Sheet <span style="color: var(--accent-color); cursor:pointer;">View Details</span></div>
+                <div class="fee-container">
+                    <div class="fee-sub-card bg-blue">
+                        <h4>Payable Fee</h4>
+                        <div class="fee-row"><span>Education</span><span>₹0.00</span></div>
+                        <div class="fee-row"><span>Transport</span><span>₹0.00</span></div>
+                        <div class="fee-row" style="font-weight: bold; margin-top: 10px;"><span>Total</span><span>₹0.00</span></div>
+                    </div>
+                    <div class="fee-sub-card bg-green">
+                        <h4>Paid Fee</h4>
+                        <div class="fee-row"><span>Education</span><span>₹0.00</span></div>
+                        <div class="fee-row"><span>Hostel</span><span>₹0.00</span></div>
+                        <div class="fee-row" style="font-weight: bold; margin-top: 10px;"><span>Total</span><span>₹0.00</span></div>
+                    </div>
+                    <div class="fee-sub-card bg-orange">
+                        <h4>Balance Fee</h4>
+                        <div class="fee-row"><span>Education</span><span>₹0.00</span></div>
+                        <div class="fee-row"><span>Late Fee</span><span>₹0.00</span></div>
+                        <div class="fee-row" style="font-weight: bold; margin-top: 10px;"><span>Total</span><span>₹0.00</span></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; background: #fff8e1; padding: 15px; border-radius: 15px; border-left: 5px solid #ffb547;">
+                    <strong>Important Notes:</strong>
+                    <ul style="margin-left: 20px; font-size: 13px; color: #555; margin-top: 5px;">
+                        <li>Recpt No 39 Not Paid</li>
+                        <li>Recpt No 114 Adv Not Done</li>
+                    </ul>
+                </div>
+            </div>            
+        </div>
+        <div class="chart-container">
+            <h2>Student Chart</h2>
+            <iframe 
+                style="width: 100%; height: 400px; border: 1px solid #ddd; border-radius: 10px;"
+                src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT9RGj5H0ei0-mStSCzrkE8ZRzyi5V0H4c5lhZdw_-8i8VHcZoNljcw9vkpFQhbKSSi0r-I9GTnPJoW/pubchart?oid=1717221730&amp;format=interactive">
+            </iframe>
+        </div>
+    </div>
+
+</body>
+</html>
